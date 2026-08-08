@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naya Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">NAYA <span>Admin</span></div>
+            <ul class="menu">
+                <li class="active" data-target="reservas"><i class="fas fa-calendar-alt"></i> Reservas</li>
+                <li data-target="servicios"><i class="fas fa-cut"></i> Servicios</li>
+                <li data-target="barberos"><i class="fas fa-user-tie"></i> Barberos</li>
+                <li data-target="promociones"><i class="fas fa-tags"></i> Promociones</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            
+            <!-- Vista de Reservas -->
+            <section id="reservas" class="view-section active">
+                <h2>Gestión de Reservas</h2>
+                <div class="table-container">
+                    <table id="tabla-reservas">
+                        <thead>
+                            <tr>
+                                <th>Fecha/Hora</th>
+                                <th>Cliente</th>
+                                <th>Teléfono</th>
+                                <th>Servicio</th>
+                                <th>Barbero</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Llenado dinámico -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Vista de Servicios -->
+            <section id="servicios" class="view-section">
+                <h2>Gestión de Servicios</h2>
+                <form id="form-servicio" class="admin-form">
+                    <input type="text" id="srv-nombre" placeholder="Nombre del servicio" required>
+                    <input type="text" id="srv-desc" placeholder="Descripción breve" required>
+                    <input type="number" id="srv-precio" placeholder="Precio ($)" step="0.01" required>
+                    <input type="url" id="srv-img" placeholder="URL de la imagen" required>
+                    <button type="submit" class="btn btn-primary">Agregar Servicio</button>
+                </form>
+                <div id="lista-servicios" class="cards-grid"></div>
+            </section>
+
+            <!-- Vista de Barberos -->
+            <section id="barberos" class="view-section">
+                <h2>Gestión de Barberos</h2>
+                <form id="form-barbero" class="admin-form">
+                    <input type="text" id="brb-nombre" placeholder="Nombre del barbero" required>
+                    <input type="text" id="brb-especialidad" placeholder="Especialidad" required>
+                    <input type="text" id="brb-desc" placeholder="Descripción" required>
+                    <input type="url" id="brb-img" placeholder="URL de la fotografía" required>
+                    <button type="submit" class="btn btn-primary">Agregar Barbero</button>
+                </form>
+                <div id="lista-barberos" class="cards-grid"></div>
+            </section>
+
+            <!-- Vista de Promociones -->
+            <section id="promociones" class="view-section">
+                <h2>Gestión de Promociones</h2>
+                <form id="form-promo" class="admin-form">
+                    <input type="text" id="prm-titulo" placeholder="Título (Ej: Martes 2x1)" required>
+                    <input type="text" id="prm-desc" placeholder="Descripción de la promoción" required>
+                    <input type="text" id="prm-badge" placeholder="Etiqueta (Ej: -20%)" required>
+                    <button type="submit" class="btn btn-primary">Agregar Promoción</button>
+                </form>
+                <div id="lista-promociones" class="cards-grid"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts tipo module para Firebase v9 -->
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+:root {
+    --bg-dark: #121212;
+    --bg-panel: #1e1e1e;
+    --accent: #d4af37;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --border: #333333;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+body { background-color: var(--bg-dark); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
+
+/* Layout */
+.admin-layout { display: flex; width: 100%; }
+.sidebar { width: 250px; background-color: var(--bg-panel); padding: 20px 0; border-right: 1px solid var(--border); }
+.logo { font-size: 1.5rem; color: var(--accent); text-align: center; margin-bottom: 30px; font-weight: bold; letter-spacing: 2px; }
+.logo span { color: var(--text-main); font-weight: 400; font-size: 1rem; }
+.menu li { padding: 15px 25px; cursor: pointer; transition: 0.3s; color: var(--text-muted); display: flex; gap: 10px; align-items: center; }
+.menu li:hover, .menu li.active { background-color: rgba(212, 175, 55, 0.1); color: var(--accent); border-left: 4px solid var(--accent); }
+
+.content { flex: 1; padding: 30px; overflow-y: auto; }
+.view-section { display: none; animation: fadeIn 0.3s ease; }
+.view-section.active { display: block; }
+h2 { color: var(--accent); margin-bottom: 20px; font-weight: 600; }
+
+/* Tables */
+.table-container { background: var(--bg-panel); border-radius: 8px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 15px; border-bottom: 1px solid var(--border); }
+th { background-color: rgba(0,0,0,0.2); color: var(--accent); font-weight: 600; }
+.badge { padding: 5px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+.badge.pendiente { background: #f39c12; color: #fff; }
+.badge.aceptada { background: #3498db; color: #fff; }
+.badge.atendida { background: #2ecc71; color: #fff; }
+.badge.rechazada { background: #e74c3c; color: #fff; }
+
+/* Buttons & Forms */
+.btn { padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 0.85rem; }
+.btn-primary { background: var(--accent); color: #000; }
+.btn-primary:hover { background: #b5952f; }
+.btn-danger { background: #e74c3c; color: #fff; }
+.btn-success { background: #2ecc71; color: #fff; }
+.action-btns { display: flex; gap: 5px; }
+
+.admin-form { background: var(--bg-panel); padding: 20px; border-radius: 8px; margin-bottom: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.admin-form input { padding: 10px; background: var(--bg-dark); border: 1px solid var(--border); color: #fff; border-radius: 4px; }
+.admin-form input:focus { outline: none; border-color: var(--accent); }
+.admin-form button { grid-column: 1 / -1; }
+
+/* Cards Grid */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.admin-card { background: var(--bg-panel); border-radius: 8px; padding: 15px; border: 1px solid var(--border); position: relative; }
+.admin-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; margin-bottom: 10px; }
+.admin-card h4 { color: var(--accent); margin-bottom: 5px; }
+.admin-card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+.admin-card .btn-danger { width: 100%; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
